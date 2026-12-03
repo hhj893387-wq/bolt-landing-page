@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ByteBolt</title>
+  <title>ByteBolt – Free Video Downloader for Desktop (8K, MP3, 1800+ Sites)</title>
 <meta name="description" content="ByteBolt is a fast video downloader for PC. Download playlists and whole channels, 100 videos at a time, up to 8K video and 320 kbps audio.">
 <link rel="canonical" href="https://bytebolt.app/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C37LS4KTB9"></script>
@@ -76,17 +76,16 @@
       --font-logo: "Arimo", Arial, sans-serif;
       --pad-x: clamp(24px, 5.5vw, 80px);
 
-      --fs-h: clamp(28px, 3.3vw, 44px);
-      --fs-lead: clamp(16px, 1.35vw, 19px);
-      --fs-tab-title: clamp(18px, 1.6vw, 22px);
-      --fs-small: clamp(14px, 1.1vw, 16px);
-      --fs-hero-title: clamp(24px, 2.8vw, 40px);
-      --fs-wordmark: clamp(72px, 8.9vw, 128px);
-      --fs-card-title: clamp(20px, 2vw, 28px);
-      --fs-card-title-lg: clamp(22px, 2.4vw, 34px);
-      --fs-logo: 24px;
-      --fs-nav: 16px;
-      --fs-btn: 17px;
+      --fs-h: clamp(24px, 2.6vw, 34px);
+      --fs-lead: clamp(14px, 1.1vw, 16px);
+      --fs-tab-title: clamp(16px, 1.3vw, 18px);
+      --fs-small: clamp(13px, 0.95vw, 14px);
+      --fs-hero-title: clamp(20px, 2.1vw, 30px);
+      --fs-wordmark: clamp(110px, 15vw, 240px);
+      --fs-card-title: clamp(18px, 1.6vw, 22px);
+      --fs-card-title-lg: clamp(20px, 1.9vw, 26px);
+      --fs-nav: 14px;
+      --fs-btn: 15px;
       --fs-pixel: 1.3em;
       --fs-pixel-hero: 1.6em;
       --fs-pixel-dot: 2.4em;
@@ -97,7 +96,7 @@
       --fw-bold: 700;
 
       --ease: cubic-bezier(.22, .61, .36, 1);
-      --foot-h: 160px;
+      --foot-h: 200px;
       --v2: calc(clamp(170px, 30svh, 280px) + var(--foot-h));
     }
 
@@ -222,7 +221,7 @@
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding: clamp(96px, 16svh, 170px) var(--pad-x) 0;
+      padding: clamp(80px, 13svh, 130px) var(--pad-x) 0;
     }
     .hero__inner {
       position: relative;
@@ -254,7 +253,7 @@
     .hero__mark {
       position: relative;
       z-index: 0;
-      margin: clamp(8px, 2.5vh, 28px) 0 -0.13em;
+      margin: clamp(8px, 2.5vh, 28px) 0 -0.22em;
       font-family: var(--font-logo);
       font-weight: var(--fw-bold);
       font-size: var(--fs-wordmark);
@@ -268,7 +267,7 @@
     .hero__video {
       position: relative;
       z-index: 2;
-      width: min(963px, 100%);
+      width: min(780px, 100%);
       aspect-ratio: 1580 / 950;
       border-radius: 20px;
       overflow: hidden;
@@ -288,8 +287,8 @@
       left: 0;
       right: 0;
       bottom: 0;
-      --v0: clamp(150px, 22svh, 230px);
-      --v1: 124px;
+      --v0: clamp(110px, 17svh, 170px);
+      --v1: 90px;
       --vb: calc(var(--v0) - var(--k) * (var(--v0) - var(--v1)));
       --v: calc(var(--vb) + var(--g) * (var(--v2) - var(--vb)));
       height: var(--v);
@@ -297,14 +296,15 @@
     }
 
     .dock__glow {
+      --d: max(calc(var(--v) * 10), 240vw);
       position: absolute;
       left: 50%;
-      bottom: calc(var(--v) * -1);
-      width: 120vw;
-      height: calc(var(--v) * 2);
+      bottom: calc(var(--v) - var(--d));
+      width: var(--d);
+      height: var(--d);
       transform: translateX(-50%);
       border-radius: 50%;
-      background: linear-gradient(180deg, #1f1e1e 0%, #090909 35%, #3e3e3e 80%);
+      background: linear-gradient(180deg, #1f1e1e 0%, #090909 7%, #1a1a1a 10%, #1a1a1a 100%);
       box-shadow: 0 -14px 50px 6px rgba(23, 23, 23, 0.55), 0 -2px 18px rgba(37, 37, 37, 0.8);
     }
 
@@ -337,7 +337,7 @@
       flex-direction: column;
       align-items: center;
       gap: clamp(32px, 6vh, 64px);
-      padding: 120px var(--pad-x) 180px;
+      padding: 100px var(--pad-x) 160px;
     }
     .offers__title { text-align: center; }
     .offers__title--other { margin-top: clamp(48px, 10vh, 120px); }
@@ -365,7 +365,7 @@
       position: relative;
       display: block;
       cursor: pointer;
-      padding: 18px 20px;
+      padding: 14px 16px;
       border: 1px solid transparent;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.04);
@@ -378,7 +378,7 @@
     .fi:hover { color: rgba(255, 255, 255, 0.85); }
     .fi:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     .fi[aria-selected="true"] { background: #111; border-color: #2f2f2f; color: #fff; }
-    .fi__head { display: flex; align-items: center; gap: 12px; font-size: 17px; line-height: 1.3; }
+    .fi__head { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.3; }
     .fi__icon {
       width: 20px;
       height: 20px;
@@ -616,8 +616,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: min(300px, 100%);
-      height: 56px;
+      width: min(240px, 100%);
+      height: 46px;
       background: #fff;
       color: #000;
       border-radius: 8px;
@@ -773,16 +773,18 @@
     .foot-wrap { width: 100%; max-width: none; margin: 0; }
     .foot-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 32px;
     }
     .foot-brand {
-      height: clamp(28px, 3.6vw, 52px);
+      height: clamp(80px, 8vw, 120px);
       width: auto;
       max-width: none;
       margin-left: auto;
       flex-shrink: 0;
+      opacity: .9;
+      transform: scaleX(-1);
     }
     @media (max-width: 700px) {
       .foot-top { flex-direction: column; align-items: flex-start; }
@@ -808,50 +810,23 @@
     }
 
     .navdock {
-      position: fixed; left: 50%; top: 23px; transform: translateX(-50%); z-index: 55;
-      display: flex; align-items: center; gap: 6px; padding: 6px;
+      position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 55;
+      display: flex; align-items: center; gap: 4px; padding: 5px;
       background: color-mix(in srgb, #0d0d0d 85%, transparent);
       -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-      border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.5);
+      border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.5);
     }
     .navdock a {
-      display: inline-flex; align-items: center; justify-content: center; height: 44px;
+      display: inline-flex; align-items: center; justify-content: center; height: 36px;
       border-radius: 8px; text-decoration: none; color: #fff;
       transition: background .2s, opacity .2s, transform .15s;
     }
     .navdock a:active { transform: scale(.97); }
-    .navdock-icon { width: 44px; }
-    .navdock-icon img { width: 20px; height: 20px; }
-    .navdock-new { min-width: 190px; padding: 0 22px; font-size: var(--fs-nav); font-weight: var(--fw-semibold); letter-spacing: -0.01em; opacity: .6; }
+    .navdock-icon { width: 40px; }
+    .navdock-icon img { width: 22px; height: 22px; }
+    .navdock-new { min-width: 140px; padding: 0 16px; font-size: var(--fs-nav); font-weight: var(--fw-semibold); letter-spacing: -0.01em; opacity: .6; }
     .navdock-new:hover { opacity: 1; }
-    @media (max-width: 520px) { .navdock-new { min-width: 130px; padding: 0 14px; } }
-
-    @media (max-width: 900px) {
-      .tabs { grid-template-columns: 1fr; }
-      .how { height: auto; overflow: hidden; }
-      .how__sticky { position: static; height: auto; min-height: 100svh; padding-top: 110px; padding-bottom: 150px; overflow: visible; }
-
-      .showcase { grid-template-columns: 1fr; }
-      .stage { min-height: 400px; }
-      .panels { grid-template-columns: 1fr; }
-      .mini-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 640px) {
-      .mini-grid { grid-template-columns: 1fr; }
-      .feature { border-radius: 28px; }
-    }
-    @media (max-width: 520px) {
-      .logo { top: 16px; }
-      .logo img { height: 17px; }
-      .tab { padding-left: 14px; }
-      .btn { height: 52px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
-      .js [data-reveal] { opacity: 1; transform: none; }
-    }
+    @media (max-width: 520px) { .navdock-new { min-width: 110px; padding: 0 12px; } }
   </style>
 </head>
 <body>
@@ -940,7 +915,7 @@
             </div>
           </div>
 
-          <img class="foot-brand" src="assets/bytebolt.svg" alt="ByteBolt" draggable="false">
+            <img class="foot-brand" src="assets/mascot.svg" alt="ByteBolt mascot" draggable="false">
         </div>
 
         <div class="foot-bottom">© <span id="year"></span> ByteBolt</div>
