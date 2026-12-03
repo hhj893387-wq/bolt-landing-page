@@ -1,12 +1,12 @@
 <!DOCTYPE html>
+<!-- index.html - ByteBolt landing page. Place in the site root next to the assets folder and thanks.html. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ByteBolt – Free Video Downloader for Desktop (8K, MP3, 1800+ Sites)</title>
-<meta name="description" content="ByteBolt is a fast video downloader for PC. Paste a link, pick your quality up to 8K, and save videos from social media and video sites in seconds.">
+  <title>ByteBolt</title>
+<meta name="description" content="ByteBolt is a fast video downloader for PC. Download playlists and whole channels, 100 videos at a time, up to 8K video and 320 kbps audio.">
 <link rel="canonical" href="https://bytebolt.app/">
-<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C37LS4KTB9"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -15,8 +15,6 @@
   gtag('config', 'G-C37LS4KTB9');
 </script>
 <meta name="robots" content="index, follow, max-image-preview:large">
-
-
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ByteBolt">
@@ -37,37 +35,28 @@
   "url": "https://bytebolt.app/",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows",
-  "description": "Free video downloader for PC. Paste a link, choose quality up to 8K, and save videos or audio from 1800+ websites. No ads.",
+  "description": "Free video downloader for PC. Download playlists and channels, batch download 100 videos, choose quality up to 8K and audio up to 320 kbps from 1800+ websites. No ads.",
   "downloadUrl": "https://bytebolt.app/thanks",
   "image": "https://bytebolt.app/assets/ByteBolt.png",
   "isAccessibleForFree": true,
   "featureList": [
-  "Download videos up to 8K",
-  "Convert to MP4, MP3, MOV, WebM and more",
-  "Trim video before download",
-  "Download audio, captions and playlists and channels",
-  "1800+ supported websites"
-],
-"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    "Download videos up to 8K",
+    "Download audio up to 320 kbps",
+    "Convert to MP4, MP3, MOV, WebM and more",
+    "Advanced video trimmer with undo, redo, split and chapter download",
+    "Batch download 100 videos at a time",
+    "Import links from a list file",
+    "Download playlists and whole channels",
+    "Clipboard watcher detects video and playlist links",
+    "Parallel downloads, bandwidth limits and proxy support",
+    "Download history with search",
+    "Captions in multiple languages",
+    "Available in Russian, Spanish, German, Hindi, Chinese and Portuguese",
+    "1800+ supported websites"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
-
-  
-  <!--
-    FILES — put these in an "assets" folder next to this file:
-
-      assets/demo.mp4           Desktop 1   (the video that sits in the video-placeholder)
-      assets/hero-bg.png        Desktop 1   (magicpattern background, exported as it unflipped; the page mirrors it)
-      assets/convert.png        Offers      (convert-to-formats screenshot, PNG)
-      assets/trim.png           Offers      (trim-your-video screenshot, PNG)
-      assets/step-1.png         Desktop 3.1 (paste link screenshot)
-      assets/step-2.png         Desktop 3.2 (choose quality screenshot)
-      assets/step-3.png         Desktop 3.3 (saved screenshot)
-      assets/cta-bg.png         Desktop 4   (javier-garcia background)
-      assets/Bolt-Setup.exe     The installer that the download buttons serve
-
-    Also put thanks.html next to this file: users are sent there after clicking download.
-  -->
 
   <script>document.documentElement.classList.add('js');</script>
 
@@ -87,7 +76,6 @@
       --font-logo: "Arimo", Arial, sans-serif;
       --pad-x: clamp(24px, 5.5vw, 80px);
 
-      /* type scale (smaller than the Figma frames) */
       --fs-h: clamp(28px, 3.3vw, 44px);
       --fs-lead: clamp(16px, 1.35vw, 19px);
       --fs-tab-title: clamp(18px, 1.6vw, 22px);
@@ -99,19 +87,18 @@
       --fs-logo: 24px;
       --fs-nav: 16px;
       --fs-btn: 17px;
-      --fs-pixel: 1.3em;          /* pixel-font accent words */
-      --fs-pixel-hero: 1.6em;     /* pixel accent in the hero title */
-      --fs-pixel-dot: 2.4em;      /* the big pixel dot in the hero title */
+      --fs-pixel: 1.3em;
+      --fs-pixel-hero: 1.6em;
+      --fs-pixel-dot: 2.4em;
 
-      /* font weights */
       --fw-regular: 400;
       --fw-medium: 500;
       --fw-semibold: 600;
       --fw-bold: 700;
 
       --ease: cubic-bezier(.22, .61, .36, 1);
-      --foot-h: 160px;                    /* space reserved for the footer inside the dock */
-      --v2: calc(clamp(170px, 30svh, 280px) + var(--foot-h));   /* dock glow height at the final section */
+      --foot-h: 160px;
+      --v2: calc(clamp(170px, 30svh, 280px) + var(--foot-h));
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -125,12 +112,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ---------- Make all text unselectable ---------- */
     html, body, * {
-      -webkit-user-select: none;   /* Safari / iOS */
-      -moz-user-select: none;      /* older Firefox */
+      -webkit-user-select: none;
+      -moz-user-select: none;
       user-select: none;
-      -webkit-touch-callout: none; /* stops the iOS long-press menu */
+      -webkit-touch-callout: none;
     }
     img {
       display: block;
@@ -139,7 +125,6 @@
       user-drag: none;
     }
 
-        /* ---------- Page loader (fades out in 0.3s) ---------- */
     .loader {
       position: fixed; inset: 0; z-index: 100;
       display: grid; place-items: center;
@@ -148,8 +133,8 @@
       transition: opacity 0.3s ease;
     }
     .loader.done { opacity: 0; pointer-events: none; }
-    html:not(.js) .loader { display: none; }      /* no JS = no loader */
-    html.is-loading { overflow: hidden; }          /* no scrolling while loading */
+    html:not(.js) .loader { display: none; }
+    html.is-loading { overflow: hidden; }
     .loader__spin {
       width: 26px; height: 26px; border-radius: 50%;
       border: 2px solid #3a3a3a; border-top-color: #fff;
@@ -157,7 +142,6 @@
     }
     @keyframes loader-spin { to { transform: rotate(360deg); } }
 
-    /* ---------- Fixed background stack (crossfades on scroll) ---------- */
     .bgs {
       position: fixed;
       inset: 0;
@@ -175,23 +159,11 @@
       opacity: 0;
       will-change: opacity, transform;
     }
-    .bgs img:first-child { opacity: 1; }          /* visible before JS runs */
+    .bgs img:first-child { opacity: 1; }
     .bgs img[data-flip] { transform: scaleX(-1); }
 
-    /* ---------- Scroll progress ---------- */
-    .progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 60;
-      height: 2px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.85);
-      transform: scaleX(0);
-      transform-origin: 0 50%;
-    }
 
-    /* ---------- Logo ---------- */
+
     .logo {
       position: fixed;
       top: 20px;
@@ -206,9 +178,8 @@
       transition: opacity .4s ease;
     }
     .logo img { display: block; height: 20px; width: auto; }
-    .logo.is-hidden { opacity: 0; pointer-events: none; }   /* the hero has its own big Bolt */
+    .logo.is-hidden { opacity: 0; pointer-events: none; }
 
-    /* ---------- Layout ---------- */
     main { position: relative; z-index: 1; }
 
     .section {
@@ -233,7 +204,6 @@
       letter-spacing: 0;
     }
 
-    /* ---------- Reveal on scroll ---------- */
     .js [data-reveal] {
       opacity: 0;
       transform: translate3d(0, 28px, 0);
@@ -247,7 +217,6 @@
     .js [data-reveal="scale"] { transform: translate3d(0, 28px, 0) scale(.97); }
     .js [data-reveal="scale"].is-visible { transform: none; }
 
-    /* ---------- 1. Hero ---------- */
     .hero {
       display: flex;
       flex-direction: column;
@@ -282,7 +251,6 @@
       text-align: center;
     }
 
-    /* big wordmark, partly hidden behind the video */
     .hero__mark {
       position: relative;
       z-index: 0;
@@ -304,8 +272,6 @@
       aspect-ratio: 1580 / 950;
       border-radius: 20px;
       overflow: hidden;
-  
-
     }
     .hero__video video {
       display: block;
@@ -314,39 +280,33 @@
       object-fit: cover;
     }
 
-
-    /* ---------- Download dock (glow + button) ----------
-       Fixed to the bottom of the screen. It shrinks as you scroll
-       (--k goes 0 -> 1) and only fades out when the final CTA section
-       arrives (--out goes 0 -> 1). */
     .dock {
-      --k: 0;      /* shrink progress, set by JS */
-      --g: 0;      /* grow progress (0 -> 1 at the final section), set by JS */
+      --k: 0;
+      --g: 0;
       position: fixed;
       z-index: 20;
       left: 0;
       right: 0;
       bottom: 0;
-      --v0: clamp(150px, 22svh, 230px);                 /* visible glow height at the start */
-      --v1: 124px;                                       /* visible glow height when small (always fits the button) */
+      --v0: clamp(150px, 22svh, 230px);
+      --v1: 124px;
       --vb: calc(var(--v0) - var(--k) * (var(--v0) - var(--v1)));
-      --v: calc(var(--vb) + var(--g) * (var(--v2) - var(--vb)));   /* grows taller at the final section */
+      --v: calc(var(--vb) + var(--g) * (var(--v2) - var(--vb)));
       height: var(--v);
       pointer-events: none;
     }
 
-    /* white glowing ellipse at the bottom */
     .dock__glow {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--v) * -1);
-  width: 120vw;                         /* was: calc(120vw - var(--k) * 30vw) */
-  height: calc(var(--v) * 2);           /* still shrinks via --v */
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: linear-gradient(180deg, #1f1e1e 0%, #090909 35%, #3e3e3e 80%);
-  box-shadow: 0 -14px 50px 6px rgba(23, 23, 23, 0.55), 0 -2px 18px rgba(37, 37, 37, 0.8);
-}
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--v) * -1);
+      width: 120vw;
+      height: calc(var(--v) * 2);
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #1f1e1e 0%, #090909 35%, #3e3e3e 80%);
+      box-shadow: 0 -14px 50px 6px rgba(23, 23, 23, 0.55), 0 -2px 18px rgba(37, 37, 37, 0.8);
+    }
 
     .dock__cta {
       position: absolute;
@@ -366,13 +326,12 @@
       margin: calc(14px * (1 - var(--k))) 0 0;
       font-size: var(--fs-small);
       color: rgba(234, 233, 233, 0.6);
-      max-height: calc(30px * (1 - var(--k)));   /* collapses as it shrinks */
+      max-height: calc(30px * (1 - var(--k)));
       opacity: calc(1 - var(--k) * 1.6);
       overflow: hidden;
       white-space: nowrap;
     }
 
-    /* ---------- 2. What Bolt offers ---------- */
     .offers {
       display: flex;
       flex-direction: column;
@@ -381,35 +340,264 @@
       padding: 120px var(--pad-x) 180px;
     }
     .offers__title { text-align: center; }
+    .offers__title--other { margin-top: clamp(48px, 10vh, 120px); }
+    .offers__lead {
+      margin: calc(clamp(32px, 6vh, 64px) * -0.5) 0 0;
+      max-width: 34em;
+      text-align: center;
+      font-size: var(--fs-lead);
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.6);
+    }
 
-    .offers__grid {
+    .showcase {
       width: 100%;
       max-width: 1280px;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: minmax(300px, 420px) 1fr;
+      gap: clamp(14px, 1.8vw, 24px);
+      align-items: stretch;
+    }
+    .fl { display: flex; flex-direction: column; gap: 10px; }
+    .fi {
+      all: unset;
+      box-sizing: border-box;
+      position: relative;
+      display: block;
+      cursor: pointer;
+      padding: 18px 20px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.55);
+      overflow: hidden;
+      transition: background .3s ease, color .3s ease, border-color .3s ease;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .fi:hover { color: rgba(255, 255, 255, 0.85); }
+    .fi:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .fi[aria-selected="true"] { background: #111; border-color: #2f2f2f; color: #fff; }
+    .fi__head { display: flex; align-items: center; gap: 12px; font-size: 17px; line-height: 1.3; }
+    .fi__icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .fi__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+    .fi[aria-selected="true"] .fi__body { grid-template-rows: 1fr; }
+    .fi__body > p {
+      overflow: hidden;
+      min-height: 0;
+      margin: 0;
+      padding: 0 0 0 32px;
+      transition: padding .4s var(--ease);
+      font-size: var(--fs-small);
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .fi[aria-selected="true"] .fi__body > p { padding-top: 10px; padding-bottom: 6px; }
+    .fi::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: #fff;
+      opacity: 0;
+      transform: scaleX(var(--p, 0));
+      transform-origin: left;
+    }
+    .fi[aria-selected="true"]::after { opacity: 1; }
+
+    .stage {
+      position: relative;
+      min-height: clamp(380px, 40vw, 540px);
+      border: 1px solid #2a2a2a;
+      border-radius: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 90% at 85% 0%, rgba(255, 255, 255, 0.14), transparent 55%),
+        radial-gradient(90% 80% at 0% 100%, rgba(255, 255, 255, 0.06), transparent 60%),
+        #0c0c0c;
+    }
+    .pane {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: clamp(18px, 3vw, 44px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity .45s ease, transform .6s var(--ease), visibility 0s linear .45s;
+    }
+    .pane { will-change: opacity, transform; }
+    .showcase.is-measuring * { transition: none !important; }
+    .pane.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.shot {
+  margin: 0;
+  width: min(100%, 600px);
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.shot img { width: 100%; height: auto; border-radius: 6px; }
+
+    .panels {
+      width: 100%;
+      max-width: 1280px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: clamp(14px, 1.8vw, 24px);
     }
-    /* Masonry: with JS, every card keeps its own natural height (set by its image/text)
-       and the grid packs the next cards into whatever space is free above/beside them.
-       The script below turns each card's height into a number of 1px rows. */
-    .js .offers__grid {
-      grid-auto-rows: 1px;
-      row-gap: 0;                       /* vertical spacing is added to each card's row span instead */
-      grid-auto-flow: row dense;        /* later cards slide up into free gaps */
-      align-items: start;               /* cards do NOT stretch to match their neighbour */
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: #050505;
+      border: 1px solid #2a2a2a;
+      border-radius: 28px;
+      padding: clamp(22px, 2.6vw, 36px);
+      overflow: hidden;
+    }
+    .tag {
+      align-self: flex-start;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .panel__text {
+      margin: 0;
+      font-size: var(--fs-lead);
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    /* card images: wider than the text, flush with the bottom edge */
+    .panel__ui {
+      --pad: clamp(22px, 2.6vw, 36px);
+      margin: auto calc(var(--pad) * -0.6) calc(var(--pad) * -1);
+      padding-top: 8px;
+    }
+    .panel__ui img { width: 100%; height: auto; border-radius: 10px 10px 0 0; }
+
+    /* fade at the bottom of every image frame */
+    .panel, .tabs__stage { position: relative; }
+    .stage::after, .panel::after, .tabs__stage::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--fade-h, 30%);
+      background: linear-gradient(to bottom, transparent, var(--fade-c, #000));
+      pointer-events: none;
+    }
+    .stage::after { --fade-c: #0c0c0c; }
+    .panel::after { --fade-c: #050505; --fade-h: 90px; }
+
+    .feature-list {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(18px, 2.4vw, 32px);
+    }
+    .feature {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(20px, 4vw, 56px);
+      align-items: start;
+      background: #000;
+      border: 1px solid #2a2a2a;
+      border-radius: 36px;
+      padding: clamp(22px, 3vw, 40px);
+    }
+    .feature--flip { grid-template-columns: 1.15fr 0.85fr; }
+    .feature--flip .feature__media { order: -1; }
+    .feature__title {
+      margin: 0 0 clamp(14px, 2vw, 24px);
+      font-weight: var(--fw-regular);
+      font-size: var(--fs-card-title-lg);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .feature__text {
+      margin: 0;
+      max-width: 30em;
+      font-size: var(--fs-lead);
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .feature__points {
+      list-style: none;
+      margin: clamp(14px, 1.6vw, 22px) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .feature__points li {
+      position: relative;
+      padding-left: 26px;
+      font-size: var(--fs-small);
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .feature__points li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: .45em;
+      width: 6px;
+      height: 10px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(40deg);
+      opacity: .85;
+    }
+    .feature__media {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: clamp(14px, 3vw, 44px);
+      display: grid;
+      place-items: center;
+      align-self: stretch;
+    }
+    .feature__media img {
+      width: min(100%, 560px);
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .mini-grid {
+      width: 100%;
+      max-width: 1280px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(14px, 1.8vw, 24px);
     }
     .card {
       background: #050505;
       border: 1px solid #2a2a2a;
       border-radius: 28px;
       padding: clamp(22px, 2.6vw, 38px);
-      grid-column: span 2;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    .card--wide-a { grid-column: span 2; }
-    .card--wide-b { grid-column: span 4; }
     .card__title {
       margin: 0;
       font-weight: var(--fw-regular);
@@ -417,20 +605,11 @@
       line-height: 1.25;
       letter-spacing: -0.01em;
     }
-    .card--wide-a .card__title,
-    .card--wide-b .card__title { font-size: var(--fs-card-title); }
     .card__text {
       margin: 0;
       font-size: var(--fs-small);
       line-height: 1.7;
       color: rgba(255, 255, 255, 0.85);
-    }
-    .card__img {
-      width: 100%;
-      height: auto;
-      margin-top: 12px;
-      border-radius: 8px;               /* rounded image corners */
-      border: 1px solid var(--border);
     }
 
     .btn {
@@ -454,26 +633,25 @@
     .btn--dark:hover { background: #e5e5e5; }
     .btn--dark:focus-visible { outline-color: #000; }
 
-.btn__icon {
-  width: 24px;
-  height: 24px;
-  margin-right: 10px;
-  flex-shrink: 0;
-}
+    .btn__icon {
+      width: 24px;
+      height: 24px;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
 
-    /* ---------- 3. How to download (vertical tabs) ---------- */
     .how {
-      --how-scroll: 220svh;            /* how much scrolling the 3 steps take */
+      --how-scroll: 220svh;
       height: calc(100vh + var(--how-scroll));
       height: calc(100svh + var(--how-scroll));
-      overflow: visible;               /* needed so the inner block can stick */
+      overflow: visible;
     }
     .how__sticky {
       position: sticky;
       top: 0;
       height: 100vh;
       height: 100svh;
-      padding: 96px var(--pad-x) 130px;   /* extra bottom room for the docked button */
+      padding: 96px var(--pad-x) 130px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -504,10 +682,9 @@
       border-left: 1px solid rgba(255, 255, 255, 0.25);
       opacity: var(--muted);
       transition: opacity .35s ease;
-      -webkit-user-select: none;   /* "all: unset" resets user-select, so set it again */
+      -webkit-user-select: none;
       user-select: none;
     }
-    /* white line that fills as you scroll through the step */
     .tab::before {
       content: "";
       position: absolute;
@@ -544,7 +721,9 @@
     .tab[aria-selected="true"] .tab__body { grid-template-rows: 1fr; }
     .tab__body > p {
       overflow: hidden;
+      min-height: 0;
       margin: 0;
+      transition: padding .4s var(--ease);
       font-size: var(--fs-small);
       line-height: 1.7;
       color: rgba(255, 255, 255, 0.85);
@@ -566,14 +745,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 8px;               /* rounded image corners */
+      border-radius: 8px;
       opacity: 0;
       transform: scale(1.03);
       transition: opacity .5s ease, transform .7s var(--ease);
     }
     .tabs__stage img.is-active { opacity: 1; transform: none; }
 
-    /* ---------- 4. Call to action ---------- */
     .cta {
       display: flex;
       flex-direction: column;
@@ -581,91 +759,86 @@
       justify-content: center;
       text-align: center;
       gap: 40px;
-      padding: 120px var(--pad-x) calc(var(--v2) + 40px);   /* leave room for the grown dock */
+      padding: 120px var(--pad-x) calc(var(--v2) + 40px);
     }
     .cta .headline { max-width: 12em; }
 
+    .dock__foot {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      height: var(--foot-h);
+      padding: 0 var(--pad-x) 31px;
+      display: flex; flex-direction: column; justify-content: center;
+      opacity: calc((var(--g) - 0.5) * 2);
+    }
+    .foot-wrap { width: 100%; max-width: none; margin: 0; }
+    .foot-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .foot-brand {
+      height: clamp(28px, 3.6vw, 52px);
+      width: auto;
+      max-width: none;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    @media (max-width: 700px) {
+      .foot-top { flex-direction: column; align-items: flex-start; }
+      .foot-brand { margin-left: 0; }
+    }
+    .foot-cols { display: grid; grid-template-columns: repeat(3, max-content); gap: 16px clamp(82px, 18vw, 228px); }
+    .foot-col h5 {
+      margin: 0 0 8px; font-family: var(--font-body); font-weight: var(--fw-semibold);
+      font-size: 12px; letter-spacing: -0.01em; line-height: 1.2; color: #fff;
+    }
+    .foot-col a {
+      display: block; width: fit-content; padding: 2px 0;
+      font-family: var(--font-body); font-weight: var(--fw-regular);
+      font-size: 12px; letter-spacing: -0.01em; line-height: 1.5;
+      color: rgba(255, 255, 255, 0.5); text-decoration: none; transition: color .2s;
+      pointer-events: none;
+    }
+    .dock.is-end .foot-col a { pointer-events: auto; }
+    .foot-col a:hover { color: #fff; }
+    .foot-bottom {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px; color: rgba(255, 255, 255, 0.3);
+    }
 
+    .navdock {
+      position: fixed; left: 50%; top: 23px; transform: translateX(-50%); z-index: 55;
+      display: flex; align-items: center; gap: 6px; padding: 6px;
+      background: color-mix(in srgb, #0d0d0d 85%, transparent);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.5);
+    }
+    .navdock a {
+      display: inline-flex; align-items: center; justify-content: center; height: 44px;
+      border-radius: 8px; text-decoration: none; color: #fff;
+      transition: background .2s, opacity .2s, transform .15s;
+    }
+    .navdock a:active { transform: scale(.97); }
+    .navdock-icon { width: 44px; }
+    .navdock-icon img { width: 20px; height: 20px; }
+    .navdock-new { min-width: 190px; padding: 0 22px; font-size: var(--fs-nav); font-weight: var(--fw-semibold); letter-spacing: -0.01em; opacity: .6; }
+    .navdock-new:hover { opacity: 1; }
+    @media (max-width: 520px) { .navdock-new { min-width: 130px; padding: 0 14px; } }
 
-/* ---------- Footer inside the dock ---------- */
-.dock__foot {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  height: var(--foot-h);
-  padding: 0 var(--pad-x) 31px;
-  display: flex; flex-direction: column; justify-content: center; 
-  opacity: calc((var(--g) - 0.5) * 2);       /* fades in during the last half of the grow */
-}
-.foot-wrap { width: 100%; max-width: none; margin: 0; }
-.foot-top {
-  display: flex;
-  align-items: flex-start;       /* logo lines up with the "Product / Resources / Company" row */
-  justify-content: space-between;
-  gap: 32px;
-}
-.foot-brand {
-  height: clamp(28px, 3.6vw, 52px);
-  width: auto;
-  max-width: none;
-  margin-left: auto;             /* pushes it into the empty space on the right */
-  flex-shrink: 0;
-}
-@media (max-width: 700px) {
-  .foot-top { flex-direction: column; align-items: flex-start; }
-  .foot-brand { margin-left: 0; }
-}
-.foot-cols { display: grid; grid-template-columns: repeat(3, max-content); gap: 16px clamp(82px, 18vw, 228px);  }  
-.foot-col h5 {
-  margin: 0 0 8px; font-family: var(--font-body); font-weight: var(--fw-semibold);
-  font-size: 12px; letter-spacing: -0.01em; line-height: 1.2; color: #fff;
-}
-.foot-col a {
-  display: block; width: fit-content; padding: 2px 0;
-  font-family: var(--font-body); font-weight: var(--fw-regular);
-  font-size: 12px; letter-spacing: -0.01em; line-height: 1.5;
-  color: rgba(255, 255, 255, 0.5); text-decoration: none; transition: color .2s;
-  pointer-events: none;                      /* links only work once the footer is visible */
-}
-.dock.is-end .foot-col a { pointer-events: auto; }
-.foot-col a:hover { color: #fff; }
-.foot-bottom {
-  margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 12px; color: rgba(255, 255, 255, 0.3);
-}
-
-/* ---------- Top nav dock ---------- */
-.navdock {
-  position: fixed; left: 50%; top: 23px; transform: translateX(-50%); z-index: 55;
-  display: flex; align-items: center; gap: 6px; padding: 6px;
-  background: color-mix(in srgb, #0d0d0d 85%, transparent);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.5);
-}
-.navdock a {
-  display: inline-flex; align-items: center; justify-content: center; height: 44px;
-  border-radius: 8px; text-decoration: none; color: #fff;
-  transition: background .2s, opacity .2s, transform .15s;
-}
-.navdock a:active { transform: scale(.97); }
-.navdock-icon { width: 44px; }
-.navdock-icon img { width: 20px; height: 20px; }
-.navdock-new { min-width: 190px; padding: 0 22px; font-size: var(--fs-nav); font-weight: var(--fw-semibold); letter-spacing: -0.01em; opacity: .6; }
-.navdock-new:hover { opacity: 1; }
-@media (max-width: 520px) { .navdock-new { min-width: 130px; padding: 0 14px; } }
-
-    /* ---------- Responsive ---------- */
     @media (max-width: 900px) {
       .tabs { grid-template-columns: 1fr; }
-      /* small screens: no pinning, tabs are tapped instead */
       .how { height: auto; overflow: hidden; }
       .how__sticky { position: static; height: auto; min-height: 100svh; padding-top: 110px; padding-bottom: 150px; overflow: visible; }
 
-      .offers__grid { grid-template-columns: 1fr 1fr; }
-      .card, .card--wide-a { grid-column: span 1; }
-      .card--wide-b { grid-column: span 2; }
+      .showcase { grid-template-columns: 1fr; }
+      .stage { min-height: 400px; }
+      .panels { grid-template-columns: 1fr; }
+      .mini-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
-      .offers__grid { grid-template-columns: 1fr; }
-      .card, .card--wide-a, .card--wide-b { grid-column: span 1; }
+      .mini-grid { grid-template-columns: 1fr; }
+      .feature { border-radius: 28px; }
     }
     @media (max-width: 520px) {
       .logo { top: 16px; }
@@ -674,7 +847,6 @@
       .btn { height: 52px; }
     }
 
-    /* ---------- Reduced motion ---------- */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       * { transition: none !important; }
@@ -698,29 +870,20 @@
         img.addEventListener('error', r, { once: true });
       });
     }
-    function videoDone(v) {
-      if (v.readyState >= 2) return Promise.resolve();
-      return new Promise(function (r) {
-        v.addEventListener('loadeddata', r, { once: true });
-        v.addEventListener('error', r, { once: true });
-      });
-    }
 
     var assets = new Promise(function (resolve) {
       function collect() {
         var jobs = [];
-// only wait for the hero background, not every screenshot or the video
-var hero = document.querySelector('.bg-hero');
-if (hero) jobs.push(imgDone(hero));
-Promise.all(jobs).then(resolve);
+        var hero = document.querySelector('.bg-hero');
+        if (hero) jobs.push(imgDone(hero));
+        Promise.all(jobs).then(resolve);
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', collect);
       else collect();
     });
 
-    var timeout = new Promise(function (r) { setTimeout(r, 2500); });   // safety: never get stuck
+    var timeout = new Promise(function (r) { setTimeout(r, 2500); });
 
-    // other scripts wait on this before starting their reveal animations
     window.__ready = Promise.race([assets, timeout]).then(function () {
       loader.classList.add('done');
       root.classList.remove('is-loading');
@@ -729,9 +892,8 @@ Promise.all(jobs).then(resolve);
   })();
   </script>
 
-  <div class="progress" aria-hidden="true"></div>
 
-  <!-- Fixed backgrounds (hero + final section only). data-i = index of the section it belongs to. -->
+
   <div class="bgs" aria-hidden="true">
     <img class="bg-hero" data-i="0" data-flip src="assets/hero-bg.png" alt="" draggable="false">
     <img class="bg-cta"  data-i="3" src="assets/cta-bg.png"  alt="" draggable="false">
@@ -744,55 +906,51 @@ Promise.all(jobs).then(resolve);
 
   <a class="logo" href="/" aria-label="ByteBolt home"><img src="assets/bytebolt.svg" alt="ByteBolt" draggable="false"></a>
 
-  <!-- Download dock: stays on screen, shrinks while scrolling, hides at the final CTA section -->
   <div class="dock" aria-label="Download Bolt">
     <div class="dock__glow" aria-hidden="true"></div>
     <div class="dock__cta">
-      <!-- dock button -->
       <a class="btn btn--dark" href="/thanks">
-  <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <path fill="currentColor" d="M3 5.6 10.4 4.6v6.8H3V5.6Zm8.4-1.1L21 3v8.4h-9.6V4.5ZM3 12.6h7.4v6.8L3 18.4v-5.8Zm8.4 0H21V21l-9.6-1.4v-7Z"/>
-  </svg>
-  <span>Download Bolt</span>
-</a>
-      <p class="dock__note"></p>
+        <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M3 5.6 10.4 4.6v6.8H3V5.6Zm8.4-1.1L21 3v8.4h-9.6V4.5ZM3 12.6h7.4v6.8L3 18.4v-5.8Zm8.4 0H21V21l-9.6-1.4v-7Z"/>
+        </svg>
+        <span>Download Bolt</span>
+      </a>
+      <p class="dock__note" id="dock-note"></p>
     </div>
 
-<footer class="dock__foot">
-  <div class="foot-wrap">
+    <footer class="dock__foot">
+      <div class="foot-wrap">
 
-    <div class="foot-top">
-      <div class="foot-cols">
-        <div class="foot-col">
-          <h5>Product</h5>
-          <a href="/">Home</a>
-          <a href="/whatsnew">Changelog</a>
+        <div class="foot-top">
+          <div class="foot-cols">
+            <div class="foot-col">
+              <h5>Product</h5>
+              <a href="/">Home</a>
+              <a href="/whatsnew">Changelog</a>
+            </div>
+            <div class="foot-col">
+              <h5>Resources</h5>
+              <a href="mailto:support@bytebolt.app">Help</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/eula">Eula</a>
+            </div>
+            <div class="foot-col">
+              <h5>Company</h5>
+              <a href="/about">About Bolt</a>
+            </div>
+          </div>
+
+          <img class="foot-brand" src="assets/bytebolt.svg" alt="ByteBolt" draggable="false">
         </div>
-        <div class="foot-col">
-          <h5>Resources</h5>
-          <a href="mailto:support@bytebolt.app">Help</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/eula">Eula</a>
-        </div>
-        <div class="foot-col">
-          <h5>Company</h5>
-          <a href="/about">About Bolt</a>
-        </div>
+
+        <div class="foot-bottom">© <span id="year"></span> ByteBolt</div>
+
       </div>
-
-      <!-- logo is a sibling of .foot-cols, NOT inside it -->
-      <img class="foot-brand" src="assets/bytebolt.svg" alt="ByteBolt" draggable="false">
-    </div>
-
-    <div class="foot-bottom">© <span id="year"></span> ByteBolt</div>
-
+    </footer>
   </div>
-</footer>
-</div> <!-- closes .dock -->
 
   <main id="top">
 
-    <!-- 1. Hero -->
     <section class="section hero" data-bg>
       <div class="hero__inner">
         <h1 class="hero__title" data-reveal>
@@ -801,7 +959,6 @@ Promise.all(jobs).then(resolve);
 
         <div class="hero__mark" aria-hidden="true"><img src="assets/bytebolt.svg" alt="" draggable="false"></div>
 
-        <!-- Put your video at assets/demo.mp4 (muted, loops, plays when visible) -->
         <div class="hero__video" data-reveal="scale" style="--d:.15s">
           <video autoplay muted loop playsinline preload="metadata" aria-label="Bolt demo video">
             <source src="assets/demo.webm" type="video/webm">
@@ -810,61 +967,87 @@ Promise.all(jobs).then(resolve);
       </div>
     </section>
 
-    <!-- 2. What Bolt offers -->
     <section class="section offers" id="offers" data-bg>
+
       <h2 class="headline offers__title" data-reveal>What bolt <span class="pixel">offers.</span></h2>
 
-      <div class="offers__grid">
+      <div class="showcase" data-reveal>
+        <div class="fl" role="tablist" aria-orientation="vertical" aria-label="Bolt features">
+          <button class="fi" role="tab" id="fi-1" aria-controls="pane-1" aria-selected="true">
+            <span class="fi__head"><svg class="fi__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>Convert to other formats</span>
+            <span class="fi__body"><p>Download and convert your favorite videos or audio to MP4, MP3, MOV, WebM, and many other output formats.</p></span>
+          </button>
+          <button class="fi" role="tab" id="fi-2" aria-controls="pane-2" aria-selected="false" tabindex="-1">
+            <span class="fi__head"><svg class="fi__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>Advanced video trimmer</span>
+            <span class="fi__body"><p>Cut out unwanted parts before you download. Undo and redo changes, split a video into parts, or download a single chapter.</p></span>
+          </button>
+          <button class="fi" role="tab" id="fi-3" aria-controls="pane-3" aria-selected="false" tabindex="-1">
+            <span class="fi__head"><svg class="fi__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>Download 100 videos at once</span>
+            <span class="fi__body"><p>Paste your links or upload a file that contains a list, then let Bolt work through up to 100 videos in one batch.</p></span>
+          </button>
+          <button class="fi" role="tab" id="fi-4" aria-controls="pane-4" aria-selected="false" tabindex="-1">
+            <span class="fi__head"><svg class="fi__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13"/><path d="M3 12h13"/><path d="M3 18h9"/><path d="m16 15 5 3-5 3z"/></svg>Playlists and whole channels</span>
+            <span class="fi__body"><p>Paste a playlist or channel link to download everything in it, or pick only the videos you want.</p></span>
+          </button>
+          <button class="fi" role="tab" id="fi-5" aria-controls="pane-5" aria-selected="false" tabindex="-1">
+            <span class="fi__head"><svg class="fi__icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Clipboard watcher</span>
+            <span class="fi__body"><p>Copy a link anywhere and Bolt detects it. Add a video or playlist to your queue in one click.</p></span>
+          </button>
+          <button class="fi" role="tab" id="fi-6" aria-controls="pane-6" aria-selected="false" tabindex="-1">
+            <span class="fi__head"><svg class="fi__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Audio up to 320 kbps</span>
+            <span class="fi__body"><p>Download music and audio in high quality. Choose your bitrate, all the way up to 320 kbps.</p></span>
+          </button>
+        </div>
+        <div class="stage">
+          <div class="pane is-active" id="pane-1" role="tabpanel" aria-labelledby="fi-1"><figure class="shot"><img src="assets/convert.png" alt="Bolt format conversion options" draggable="false"></figure></div>
+          <div class="pane" id="pane-2" role="tabpanel" aria-labelledby="fi-2"><figure class="shot"><img src="assets/trim.png" alt="Bolt trim timeline" draggable="false"></figure></div>
+          <div class="pane" id="pane-3" role="tabpanel" aria-labelledby="fi-3"><figure class="shot"><img src="assets/queue.png" alt="Bolt download queue" draggable="false"></figure></div>
+          <div class="pane" id="pane-4" role="tabpanel" aria-labelledby="fi-4"><figure class="shot"><img src="assets/playlist.png" alt="Bolt playlist view" draggable="false"></figure></div>
+          <div class="pane" id="pane-5" role="tabpanel" aria-labelledby="fi-5"><figure class="shot"><img src="assets/clipboard.png" alt="Bolt clipboard link detected" draggable="false"></figure></div>
+          <div class="pane" id="pane-6" role="tabpanel" aria-labelledby="fi-6"><figure class="shot"><img src="assets/audio.png" alt="Bolt audio bitrate settings" draggable="false"></figure></div>
+        </div>
+      </div>
 
-        <article class="card card--wide-a" data-reveal style="--d:.05s">
-          <h3 class="card__title">Convert to other formats</h3>
-          <p class="card__text">Download and convert your favorite videos or audio to MP4, MP3, MOV, WebM, and many other output formats.</p>
-          <img class="card__img" src="assets/convert.png" alt="Bolt format conversion options: MP4, MOV, AVI, WMV, AVCHD, WebM, FLV" draggable="false">
+      <h2 class="headline offers__title offers__title--other" data-reveal>Built for how you <span class="pixel">download.</span></h2>
+      <div class="panels">
+        <article class="panel" data-reveal style="--d:.05s"><span class="tag">Parallel</span><p class="panel__text">Download several videos at the same time and finish your list faster.</p><div class="panel__ui"><img src="assets/parallel.png" alt="Bolt parallel downloads" draggable="false"></div></article>
+        <article class="panel" data-reveal style="--d:.1s"><span class="tag">Bandwidth</span><p class="panel__text">Set a speed limit so Bolt never uses up your whole connection.</p><div class="panel__ui"><img src="assets/bandwidth.png" alt="Bolt speed limit setting" draggable="false"></div></article>
+        <article class="panel" data-reveal style="--d:.15s"><span class="tag">Proxy</span><p class="panel__text">Route your downloads through your own proxy server.</p><div class="panel__ui"><img src="assets/proxy.png" alt="Bolt proxy settings" draggable="false"></div></article>
+      </div>
+      <h2 class="headline offers__title offers__title--other" data-reveal>And much <span class="pixel">more.</span></h2>
+
+      <div class="mini-grid">
+        <article class="card" data-reveal style="--d:.05s">
+          <h3 class="card__title">Download history</h3>
+          <p class="card__text">Find any past download fast with the built-in search bar.</p>
         </article>
-
-        <article class="card card--wide-b" data-reveal style="--d:.1s">
-          <h3 class="card__title">Trim your video</h3>
-          <p class="card__text">Trim your video to remove unwanted parts and shorten its duration, then download the edited version.</p>
-          <img class="card__img" src="assets/trim.png" alt="Bolt trim timeline with start and end handles" draggable="false">
+        <article class="card" data-reveal style="--d:.1s">
+          <h3 class="card__title">Your language</h3>
+          <p class="card__text">Use Bolt in Russian, Spanish, German, Hindi, Chinese, or Portuguese.</p>
         </article>
-
+        <article class="card" data-reveal style="--d:.15s">
+          <h3 class="card__title">Captions in many languages</h3>
+          <p class="card__text">Download a video's captions in one or several languages at once.</p>
+        </article>
         <article class="card" data-reveal style="--d:.05s">
           <h3 class="card__title">1800+ websites supported</h3>
-          <p class="card__text">Bolt supports up to 1800+ websites.</p>
+          <p class="card__text">Bolt supports 1800+ websites.</p>
         </article>
-
         <article class="card" data-reveal style="--d:.1s">
-          <h3 class="card__title">High speed downloads</h3>
-          <p class="card__text">Download your favorite videos or audio in seconds.</p>
-        </article>
-
-        <article class="card" data-reveal style="--d:.15s">
           <h3 class="card__title">Up to 8K video support</h3>
           <p class="card__text">Bolt allows you to download any video in 8K.</p>
         </article>
-
-        <article class="card" data-reveal style="--d:.05s">
-          <h3 class="card__title">Download captions</h3>
-          <p class="card__text">Download your video's captions in any language of your choice.</p>
-        </article>
-
-        <article class="card" data-reveal style="--d:.1s">
-          <h3 class="card__title">Download audio</h3>
-          <p class="card__text">Bolt allows you to download your favorite audio/music in different formats.</p>
-        </article>
-
         <article class="card" data-reveal style="--d:.15s">
-          <h3 class="card__title">Download playlists</h3>
-          <p class="card__text">You can download your favorite YT playlist with Bolt.</p>
+          <h3 class="card__title">High speed downloads</h3>
+          <p class="card__text">Download your favorite videos or audio in seconds.</p>
         </article>
-
       </div>
+
     </section>
 
-    <!-- 3. How to download -->
     <section class="section how" id="how" data-bg>
      <div class="how__sticky">
-      <h2 class="headline how__title" data-reveal>how to download <span class="pixel">videos</span></h2>
+      <h2 class="headline how__title" data-reveal>How to download <span class="pixel">videos</span></h2>
 
       <div class="tabs" data-reveal="scale" style="--d:.15s">
         <div class="tablist" role="tablist" aria-orientation="vertical" aria-label="How to download">
@@ -898,51 +1081,40 @@ Promise.all(jobs).then(resolve);
      </div>
     </section>
 
-    <!-- 4. Call to action -->
     <section class="section cta" id="download" data-bg>
       <h2 class="headline" data-reveal>
-        what are you waiting for just <span class="pixel">download.</span>
+        What are you waiting for just <span class="pixel">download.</span>
       </h2>
-
     </section>
-
-
-
 
   <script>
     (function () {
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* ---------- Block selecting, copying and right-click menu ---------- */
       document.addEventListener('selectstart', function (e) { e.preventDefault(); });
       document.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
-      /* ---------- Download the .exe, then go to thanks.html ---------- */
       var downloading = false;
       Array.prototype.slice.call(document.querySelectorAll('.js-download')).forEach(function (btn) {
         var label = btn.textContent;
         btn.addEventListener('click', function (e) {
-          e.preventDefault();                 // we start the download ourselves
-          if (downloading) return;            // ignore double clicks
+          e.preventDefault();
+          if (downloading) return;
           downloading = true;
 
-          // instant feedback so the button feels responsive
           btn.textContent = 'Starting download…';
           btn.style.opacity = '.7';
           btn.style.pointerEvents = 'none';
 
-          // start the download in a hidden frame (the page stays alive, so it can't be cancelled)
           var frame = document.createElement('iframe');
           frame.style.display = 'none';
           frame.src = btn.href;
           document.body.appendChild(frame);
 
-          // give the browser time to receive the file before leaving the page
           window.setTimeout(function () {
             window.location.href = '/thanks';
           }, 2500);
 
-          // safety: if the user comes back with the back button, reset the button
           window.addEventListener('pageshow', function () {
             downloading = false;
             btn.textContent = label;
@@ -953,7 +1125,6 @@ Promise.all(jobs).then(resolve);
         });
       });
 
-      /* ---------- Hero video: play only while visible ---------- */
       var heroVideo = document.querySelector('.hero__video video');
       if (heroVideo) {
         if (reduceMotion) {
@@ -974,7 +1145,6 @@ Promise.all(jobs).then(resolve);
         }
       }
 
-      /* ---------- Tabs ---------- */
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
       var shots = Array.prototype.slice.call(document.querySelectorAll('.tabs__stage img'));
 
@@ -1000,11 +1170,10 @@ Promise.all(jobs).then(resolve);
         });
       });
 
-      /* ---------- Scroll-driven steps ---------- */
       var how = document.getElementById('how');
       var narrow = window.matchMedia('(max-width: 900px)');
       var current = 0;
-      var lockUntil = 0;   /* ignore scroll-driven changes briefly after a tab click */
+      var lockUntil = 0;
 
       function howMetrics() {
         var rect = how.getBoundingClientRect();
@@ -1050,7 +1219,6 @@ Promise.all(jobs).then(resolve);
         window.setTimeout(onScroll, 950);
       }
 
-      /* ---------- Reveal on scroll ---------- */
       var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
       if ('IntersectionObserver' in window && !reduceMotion) {
         var io = new IntersectionObserver(function (entries) {
@@ -1061,46 +1229,17 @@ Promise.all(jobs).then(resolve);
             }
           });
         }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
-               window.__ready.then(function () {
+        window.__ready.then(function () {
           revealEls.forEach(function (el) { io.observe(el); });
         });
       } else {
         revealEls.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
-      /* ---------- Offers masonry: each card's row span = its own height ---------- */
-      var offersGrid = document.querySelector('.offers__grid');
-      var offerCards = offersGrid ? Array.prototype.slice.call(offersGrid.children) : [];
-
-      function layoutOffers() {
-        if (!offersGrid) return;
-        var gap = parseFloat(getComputedStyle(offersGrid).columnGap) || 0;   /* use the same gap vertically */
-        offerCards.forEach(function (card) {
-          card.style.gridRowEnd = 'span ' + Math.ceil(card.offsetHeight + gap);   /* offsetHeight ignores the reveal transform */
-        });
-      }
-
-      if (offersGrid) {
-        layoutOffers();
-        if ('ResizeObserver' in window) {
-          var offersRO = new ResizeObserver(layoutOffers);
-          offerCards.forEach(function (card) { offersRO.observe(card); });   /* fires when images load or text wraps */
-        }
-        Array.prototype.forEach.call(offersGrid.querySelectorAll('img'), function (img) {
-          img.addEventListener('load', layoutOffers);
-        });
-        window.addEventListener('resize', layoutOffers);
-        window.addEventListener('load', layoutOffers);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutOffers);
-      }
-
-      /* ---------- Background crossfade + parallax + progress + dock ---------- */
       var sections = Array.prototype.slice.call(document.querySelectorAll('[data-bg]'));
       var bgs = Array.prototype.slice.call(document.querySelectorAll('.bgs img'));
-      var bar = document.querySelector('.progress');
       var logo = document.querySelector('.logo');
       var dock = document.querySelector('.dock');
-      var ctaHeadline = document.querySelector('#download .headline');
       document.getElementById('year').textContent = new Date().getFullYear();
       var ticking = false;
 
@@ -1115,29 +1254,23 @@ Promise.all(jobs).then(resolve);
         var y = window.pageYOffset || document.documentElement.scrollTop;
         var docH = document.documentElement.scrollHeight - vh;
 
-        if (bar) bar.style.transform = 'scaleX(' + (docH > 0 ? Math.min(1, y / docH) : 0) + ')';
         updateHowScroll();
 
-        /* small logo stays hidden while the hero (with its big Bolt) is on screen */
-/* dock progress (computed first so the logo can use it) */
-var k = smooth(y / (vh * 0.6));
-var remaining = docH - y;
-var g = smooth(1 - remaining / (vh * 0.9));
+        var k = smooth(y / (vh * 0.6));
+        var remaining = docH - y;
+        var g = smooth(1 - remaining / (vh * 0.9));
 
-/* logo hidden while the hero is on screen OR once the dock/footer is reached */
-if (logo) {
-  var inHero = sections[0].getBoundingClientRect().bottom > vh * 0.35;
-  logo.classList.toggle('is-hidden', inHero || g > 0.05);
-}
+        if (logo) {
+          var inHero = sections[0].getBoundingClientRect().bottom > vh * 0.35;
+          logo.classList.toggle('is-hidden', inHero || g > 0.05);
+        }
 
-/* download dock */
-if (dock) {
-  dock.style.setProperty('--k', (k * (1 - g)).toFixed(3));
-  dock.style.setProperty('--g', g.toFixed(3));
-  dock.classList.toggle('is-end', g > 0.9);
-}
+        if (dock) {
+          dock.style.setProperty('--k', (k * (1 - g)).toFixed(3));
+          dock.style.setProperty('--g', g.toFixed(3));
+          dock.classList.toggle('is-end', g > 0.9);
+        }
 
-        /* f[i] = how far the viewport middle has crossed the boundary after section i */
         var mid = vh * 0.5;
         var zone = vh * 0.3;
         var f = sections.map(function (s, i) {
@@ -1152,7 +1285,6 @@ if (dock) {
           var op = prev * (1 - f[i]);
           img.style.opacity = op.toFixed(3);
           if (!reduceMotion) {
-            /* shift stays within ±5% of the viewport height (images are 6% oversized top and bottom) */
             var p = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
             img.style.transform = 'translate3d(0,' + ((0.5 - p) * vh * 0.1).toFixed(1) + 'px,0)' +
               (img.hasAttribute('data-flip') ? ' scaleX(-1)' : '');
@@ -1175,7 +1307,6 @@ if (dock) {
   </script>
 
   <script>
-  /* "What's New" dock link -> latest release */
   (function () {
     var link = document.querySelector('.navdock-new');
     if (!link) return;
@@ -1197,18 +1328,16 @@ if (dock) {
 
 <script>
 (function () {
-  // 1. Count every click on a download button
-document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href="/thanks"]');
-  if (!a) return;
-  try { sessionStorage.setItem('dl_counted', '1'); } catch (err) {}
-  if (window.gtag) gtag('event', 'download', {
-    method: 'button',
-    transport_type: 'beacon'   // still sends even though the page navigates away
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="/thanks"]');
+    if (!a) return;
+    try { sessionStorage.setItem('dl_counted', '1'); } catch (err) {}
+    if (window.gtag) gtag('event', 'download', {
+      method: 'button',
+      transport_type: 'beacon'
+    });
   });
-});
 
-  // 2. Phone/Mac visitors can't run the .exe, so say so
   var note = document.getElementById('dock-note');
   if (note && !/Windows/i.test(navigator.userAgent)) {
     note.textContent = 'Windows only · open this page on your PC';
@@ -1216,5 +1345,114 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 
+<script>
+(function () {
+  var root = document.querySelector('.showcase');
+  if (!root) return;
+  var items = Array.prototype.slice.call(root.querySelectorAll('.fi'));
+  var panes = Array.prototype.slice.call(root.querySelectorAll('.pane'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var duration = 7000;
+  var index = 0;
+  var elapsed = 0;
+  var last = 0;
+  var visible = false;
+
+  function show(next, focus) {
+    index = next;
+    elapsed = 0;
+    items.forEach(function (item, i) {
+      var selected = i === next;
+      item.setAttribute('aria-selected', selected ? 'true' : 'false');
+      item.tabIndex = selected ? 0 : -1;
+      item.style.setProperty('--p', 0);
+      panes[i].classList.toggle('is-active', selected);
+    });
+    if (focus) items[next].focus();
+  }
+
+  var raf = 0;
+
+  function tick(now) {
+    // cap the step so a slow frame never makes the bar jump
+    var dt = last ? Math.min(now - last, 50) : 0;
+    last = now;
+    elapsed += dt;
+    items[index].style.setProperty('--p', Math.min(1, elapsed / duration).toFixed(3));
+    if (elapsed >= duration) show((index + 1) % items.length, false);
+    raf = window.requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (raf) return;
+    last = 0; // don't count the time spent paused
+    raf = window.requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    if (raf) window.cancelAnimationFrame(raf);
+    raf = 0;
+    last = 0;
+  }
+
+  function sync() {
+    if (visible && !document.hidden) start();
+    else stop();
+  }
+
+  items.forEach(function (item, i) {
+    item.addEventListener('click', function () { show(i, false); });
+    item.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % items.length;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + items.length) % items.length;
+      if (e.key === 'Home') next = 0;
+      if (e.key === 'End') next = items.length - 1;
+      if (next !== null) { e.preventDefault(); show(next, true); }
+    });
+  });
+
+  // decode every image up front so the first switch to it does not hitch
+  panes.forEach(function (pane) {
+    var img = pane.querySelector('img');
+    if (img && img.decode) img.decode().catch(function () {});
+  });
+
+  // hold the height of the tallest state so the frame does not resize between cards
+  var list = root.querySelector('.fl');
+  function lockHeight() {
+    var max = 0;
+    root.classList.add('is-measuring');
+    list.style.minHeight = '';
+    items.forEach(function (item, i) {
+      items.forEach(function (other, j) { other.setAttribute('aria-selected', i === j ? 'true' : 'false'); });
+      max = Math.max(max, list.offsetHeight);
+    });
+    items.forEach(function (item, i) { item.setAttribute('aria-selected', i === index ? 'true' : 'false'); });
+    list.style.minHeight = max + 'px';
+    void list.offsetHeight;
+    root.classList.remove('is-measuring');
+  }
+  lockHeight();
+  if (document.fonts) document.fonts.ready.then(lockHeight);
+  window.addEventListener('resize', lockHeight);
+
+  if (reduce) return;
+
+  document.addEventListener('visibilitychange', sync);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      sync();
+    }, { threshold: 0 }).observe(root);
+  } else {
+    visible = true;
+    sync();
+  }
+})();
+</script>
+
+</main>
 </body>
 </html>
