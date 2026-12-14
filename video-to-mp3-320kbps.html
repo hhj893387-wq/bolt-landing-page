@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!-- video-to-mp3-320kbps.html - ByteBolt SEO page. Place in the site root next to index.html, seo.css, seo.js and the assets folder. Served at /video-to-mp3-320kbps -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video to MP3 Downloader ByteBolt</title>
+  <meta name="description" content="Save the audio from any video as MP3 up to 320 kbps with ByteBolt. Paste a link, choose your bitrate, and download. Free, ad-free, for Windows.">
+  <link rel="canonical" href="https://bytebolt.app/video-to-mp3-320kbps">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ByteBolt">
+  <meta property="og:title" content="Video to MP3 Downloader, Up to 320 kbps – ByteBolt">
+  <meta property="og:description" content="Paste a link, choose your bitrate, and save the audio as MP3.">
+  <meta property="og:url" content="https://bytebolt.app/video-to-mp3-320kbps">
+  <meta property="og:image" content="https://bytebolt.app/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C37LS4KTB9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-C37LS4KTB9');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/bolt.png">
+  <link rel="stylesheet" href="/seo.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is the highest MP3 bitrate Bolt supports?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Bolt can save audio at up to 320 kbps. You choose the bitrate before you download." } },
+      { "@type": "Question", "name": "Will 320 kbps always sound better?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not always. A higher bitrate can't add detail that the original audio doesn't have, so the result is limited by the quality of the source." } },
+      { "@type": "Question", "name": "Can I download a whole playlist as MP3?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paste a playlist link, choose MP3, and Bolt converts every video in the list. You can also pick only the tracks you want." } },
+      { "@type": "Question", "name": "Can I save just a part of a video as audio?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the built-in trimmer to cut out the parts you don't want, or download a single chapter, then save it as MP3." } },
+      { "@type": "Question", "name": "Are there other audio formats?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Bolt converts to MP3 and many other output formats, so you can pick what works best for your player or editing software." } },
+      { "@type": "Question", "name": "Is it okay to save audio from videos?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Only save audio you made, have permission to keep, or are otherwise allowed to download. Respect creators' rights and each site's terms." } }
+    ]
+  }
+  </script>
+  <style>
+    /* page-only tweaks: no image backgrounds, balanced card/text sizes */
+    .media { background: none; border: 0; padding: 0; border-radius: 0; overflow: visible; }
+    .media img { width: min(100%, 460px); margin: 0 auto; border-radius: 12px; }
+    .feature { align-items: center; padding: clamp(18px, 2.2vw, 30px); }
+    .feature__media { background: none; border: 0; padding: 0; align-self: center; border-radius: 0; }
+    .feature__media img { width: min(100%, 400px); margin: 0 auto; border-radius: 12px; }
+    .feature__title { font-size: clamp(22px, 2.3vw, 30px); margin-bottom: clamp(10px, 1.4vw, 16px); }
+    .feature__text { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+  <div class="bgs" aria-hidden="true"><img src="assets/cta-bg.png" alt="" draggable="false"></div>
+
+  <nav class="navdock" aria-label="Quick links">
+    <a class="navdock-icon" href="/" aria-label="ByteBolt home"><img src="assets/dockicon.svg" alt="" draggable="false"></a>
+    <a class="navdock-new" href="/whatsnew">What’s New</a>
+  </nav>
+
+  <a class="logo" href="/" aria-label="ByteBolt home"><img src="assets/bytebolt.svg" alt="ByteBolt" draggable="false"></a>
+
+  <div class="dock" aria-label="Download Bolt">
+    <div class="dock__glow" aria-hidden="true"></div>
+    <div class="dock__cta">
+      <a class="btn" href="/thanks">
+        <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M3 5.6 10.4 4.6v6.8H3V5.6Zm8.4-1.1L21 3v8.4h-9.6V4.5ZM3 12.6h7.4v6.8L3 18.4v-5.8Zm8.4 0H21V21l-9.6-1.4v-7Z"/>
+        </svg>
+        <span>Download Bolt</span>
+      </a>
+      <p class="dock__note" id="dock-note"></p>
+    </div>
+
+    <footer class="dock__foot">
+      <div class="foot-wrap">
+        <div class="foot-top">
+          <div class="foot-cols">
+            <div class="foot-col">
+              <h5>Product</h5>
+              <a href="/">Home</a>
+              <a href="/whatsnew">Changelog</a>
+            </div>
+            <div class="foot-col">
+              <h5>Resources</h5>
+              <a href="mailto:support@bytebolt.app">Help</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/eula">Eula</a>
+            </div>
+            <div class="foot-col">
+              <h5>Company</h5>
+              <a href="/about">About Bolt</a>
+            </div>
+          </div>
+          <img class="foot-brand" src="assets/mascott.svg" alt="ByteBolt mascot" draggable="false">
+        </div>
+        <div class="foot-bottom">© <span id="year"></span> ByteBolt</div>
+      </div>
+    </footer>
+  </div>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero__inner">
+        <div>
+          <h1 data-reveal style="--d:.05s">Convert any video to any format</h1>
+          <p class="hero__sub" data-reveal style="--d:.1s">Paste a link, pick MP4 or another format, and download the video and fast on Windows.</p>
+        </div>
+        <div class="media" data-reveal="scale" style="--d:.15s">
+          <img src="assets/convert.png" alt="Bolt format conversion options" draggable="false">
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap feature-list">
+        <article class="feature" data-reveal>
+          <div>
+            <h2 class="feature__title">Audio up to 320 kbps</h2>
+            <p class="feature__text">Pick a bitrate from 64 up to 320 kbps.</p>
+          </div>
+          <div class="feature__media"><img src="assets/audio.png" alt="Bolt audio bitrate settings" loading="lazy" draggable="false"></div>
+        </article>
+
+        <article class="feature feature--flip" data-reveal>
+          <div>
+            <h2 class="feature__title">Whole playlists as MP3</h2>
+            <p class="feature__text">Paste a playlist link and convert every video pick its quality and download the playlist.</p>
+          </div>
+          <div class="feature__media"><img src="assets/playlist.png" alt="Bolt playlist view" loading="lazy" draggable="false"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2 class="headline sec-head" data-reveal>How to download <span class="pixel">videos</span></h2>
+        <div class="steps">
+          <article class="card step" data-reveal style="--d:.05s">
+            <span class="step__num">01</span>
+            <h3 class="step__title">Paste a link</h3>
+            <p class="card__text">Copy the video link from your browser or app and paste it into Bolt.</p>
+            <img class="card__img" src="assets/step-1.png" alt="Pasting a video link into Bolt" loading="lazy" onerror="this.style.display='none'">
+          </article>
+          <article class="card step" data-reveal style="--d:.1s">
+            <span class="step__num">02</span>
+            <h3 class="step__title">Pick quality or format</h3>
+            <p class="card__text">Choose the resolution or format you want.</p>
+            <img class="card__img" src="assets/step-2.png" alt="Choosing video quality and format in Bolt" loading="lazy" onerror="this.style.display='none'">
+          </article>
+          <article class="card step" data-reveal style="--d:.15s">
+            <span class="step__num">03</span>
+            <h3 class="step__title">Download</h3>
+            <p class="card__text">Hit download and the file is saved to your device.</p>
+            <img class="card__img" src="assets/step-3.png" alt="Bolt showing the video saved" loading="lazy" onerror="this.style.display='none'">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2 class="headline sec-head" data-reveal>Common <span class="pixel">questions.</span></h2>
+        <div class="faq">
+          <details class="card" data-reveal style="--d:.05s"><summary>What is the highest MP3 bitrate Bolt supports?</summary><p class="card__text">Bolt can save audio at up to 320 kbps. You choose the bitrate before you download.</p></details>
+          <details class="card" data-reveal style="--d:.1s"><summary>Will 320 kbps always sound better?</summary><p class="card__text">Not always. A higher bitrate can’t add detail that the original audio doesn’t have, so the result is limited by the quality of the source.</p></details>
+          <details class="card" data-reveal style="--d:.15s"><summary>Can I download a whole playlist as MP3?</summary><p class="card__text">Yes. Paste a playlist link, choose MP3, and Bolt converts every video in the list. You can also pick only the tracks you want.</p></details>
+          <details class="card" data-reveal style="--d:.2s"><summary>Can I save just a part of a video as audio?</summary><p class="card__text">Yes. Use the built-in trimmer to cut out the parts you don’t want, or download a single chapter, then save it as MP3.</p></details>
+          <details class="card" data-reveal style="--d:.25s"><summary>Are there other audio formats?</summary><p class="card__text">Bolt converts to MP3 and many other output formats, so you can pick what works best for your player or editing software.</p></details>
+          <details class="card" data-reveal style="--d:.3s"><summary>Is it okay to save audio from videos?</summary><p class="card__text">Only save audio you made, have permission to keep, or are otherwise allowed to download. Respect creators’ rights and each site’s terms.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2 class="headline sec-head" data-reveal>Get in <span class="pixel">touch.</span></h2>
+        <div class="card support" data-reveal style="--d:.1s">
+          <div class="support-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            Support
+          </div>
+          <p class="card__text">Questions, bug reports or feature requests? Email me and I'll reply within one business day.</p>
+          <a class="mail-link" href="mailto:support@bytebolt.app">support@bytebolt.app</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="end-space" aria-hidden="true"></div>
+  </main>
+
+  <script src="/seo.js"></script>
+</body>
+</html>
